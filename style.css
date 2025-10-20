@@ -1,0 +1,482 @@
+/* ======== 1. Variables & Global Reset ======== */
+:root {
+    --color-teal: #00A99D;    /* From "Amazing" */
+    --color-orange: #F05A28;  /* From "Realestate" */
+    --color-dark: #333;
+    --color-light: #fff;
+    --color-gray: #f7f7f7;
+    --font-primary: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-dark);
+    background-color: var(--color-light);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--color-teal);
+    text-align: center;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 3rem 1.5rem;
+}
+
+/* ======== 2. Utility Classes (Buttons) ======== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--color-orange);
+    color: var(--color-light);
+}
+.btn-primary:hover {
+    background: #d94f22;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: var(--color-teal);
+    color: var(--color-light);
+    text-align: center;
+}
+.btn-secondary:hover {
+    background: #008f85;
+    transform: translateY(-3px);
+}
+
+.text-center {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* ======== 3. Header & Navigation ======== */
+header {
+    background: var(--color-light);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem; /* Reduced padding for image logo */
+    padding-bottom: 0.5rem; /* Reduced padding for image logo */
+}
+
+/* ===== THIS SECTION IS UPDATED ===== */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 80px; /* Adjust this value to scale your logo */
+    width: auto;
+}
+/* ===== END OF UPDATE ===== */
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links ul {
+    display: flex;
+    margin-right: 1.5rem;
+}
+
+.nav-links ul li {
+    margin-left: 1.5rem;
+}
+
+.nav-links ul li a {
+    font-weight: 600;
+    color: var(--color-dark);
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-links ul li a:hover {
+    color: var(--color-teal);
+    border-bottom-color: var(--color-teal);
+}
+
+.btn-nav {
+    background: var(--color-orange);
+    color: var(--color-light);
+    padding: 10px 20px;
+}
+.btn-nav:hover {
+    background: #d94f22;
+}
+
+/* Hamburger Menu */
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+.hamburger {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--color-dark);
+    position: relative;
+    transition: background 0.2s ease-out;
+}
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: var(--color-dark);
+    left: 0;
+    transition: all 0.3s ease;
+}
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+
+
+#hero {
+    height: 85vh;
+    /* background-image is no longer needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--color-light);
+    position: relative; /* This is crucial for positioning children */
+    padding: 0 1rem;
+    overflow: hidden; /* Hides any video overflow */
+}
+
+/* NEW: Styles for the video */
+#hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the video */
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover; /* Fills the screen, cropping as needed */
+    z-index: 1; /* Places it at the bottom of the stack */
+}
+
+#hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* The dark overlay */
+    z-index: 2; /* Sits ON TOP of the video */
+}
+
+.hero-content {
+    position: relative; /* Changed from z-index: 10 */
+    z-index: 3; /* Sits ON TOP of the overlay */
+}
+
+/* ======== 5. About Us Section ======== */
+#about h2 {
+    text-align: left;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.about-text {
+    flex: 1;
+}
+.about-text p {
+    margin-bottom: 1rem;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ======== 6. Services Section ======== */
+#services {
+    background: var(--color-gray);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.service-item {
+    background: var(--color-light);
+    padding: 2.5rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.service-item i {
+    font-size: 3rem;
+    color: var(--color-orange);
+    margin-bottom: 1rem;
+}
+
+.service-item h3 {
+    color: var(--color-teal);
+    font-size: 1.4rem;
+}
+
+/* ======== 7. Featured Properties Section ======== */
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.property-card {
+    background: var(--color-light);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.property-card img {
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-orange);
+    margin-bottom: 0.5rem;
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    color: var(--color-teal);
+}
+
+.card-content .location {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.card-content .btn-secondary {
+    margin-top: auto; /* Pushes button to the bottom */
+}
+
+/* ======== 8. Contact Section ======== */
+#contact {
+    background: var(--color-gray);
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+    background: var(--color-light);
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.contact-info h3, .contact-map h3 {
+    color: var(--color-teal);
+    font-size: 1.8rem;
+}
+
+.contact-info p {
+    margin-bottom: 1rem;
+}
+
+.contact-info a {
+    font-size: 1.1rem;
+    color: var(--color-orange);
+    font-weight: 600;
+    display: block;
+    margin-top: 0.25rem;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #d94f22;
+}
+
+.contact-map iframe {
+    border: 0;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* ======== 9. Footer ======== */
+footer {
+    background: var(--color-dark);
+    color: var(--color-light);
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* ======== 10. Animation (Fade-in on scroll) ======== */
+section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero section is visible by default */
+#hero {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ======== 11. Responsive Design ======== */
+
+@media (max-width: 992px) {
+    h2 { font-size: 2.2rem; }
+    .about-content { flex-direction: column; }
+    .services-grid, .properties-grid { grid-template-columns: 1fr 1fr; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .services-grid, .properties-grid { grid-template-columns: 1fr; }
+    
+    /* Mobile Navigation */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--color-light);
+        position: absolute;
+        top: 100%; /* Positioned right below the header */
+        left: 0;
+        padding: 1rem 0;
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+    }
+    .nav-links.nav-active {
+        display: flex;
+    }
+    .nav-links ul {
+        flex-direction: column;
+        text-align: center;
+        margin: 0;
+        width: 100%;
+    }
+    .nav-links ul li {
+        margin: 0.75rem 0;
+    }
+    .btn-nav {
+        margin-top: 1rem;
+        margin-left: 1.5rem;
+        margin-right: 1.5rem;
+        text-align: center;
+    }
+    .nav-toggle {
+        display: block; /* Show hamburger */
+    }
+    
+    /* Hamburger animation when active */
+    .nav-toggle.active .hamburger {
+        background: transparent;
+    }
+    .nav-toggle.active .hamburger::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+    .nav-toggle.active .hamburger::after {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+}
